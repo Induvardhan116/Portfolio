@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Induvardhan Reddy Panuganti | Cybersecurity &amp; AI/ML Engineer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root,
+    [data-theme="dark"] {
+      --bg-primary: #060913;
+      --bg-secondary: #0c1222;
+      --bg-card: rgba(14, 21, 38, 0.76);
+      --bg-card-hover: rgba(19, 29, 52, 0.94);
+      --bg-input: rgba(8, 13, 25, 0.88);
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(16, 185, 129, 0.45);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-primary: #10b981;
+      --accent-secondary: #38bdf8;
+      --accent-glow: rgba(16, 185, 129, 0.16);
+      --chip-bg: rgba(30, 41, 59, 0.72);
+      --badge-bg: rgba(16, 185, 129, 0.12);
+      --badge-text: #34d399;
+      --grid-line: rgba(148, 163, 184, 0.04);
+      --shadow-card: 0 20px 44px -16px rgba(0, 0, 0, 0.7);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-card: rgba(255, 255, 255, 0.92);
+      --bg-card-hover: #ffffff;
+      --bg-input: #f1f5f9;
+      --border-subtle: rgba(15, 23, 42, 0.11);
+      --border-strong: rgba(5, 150, 105, 0.45);
+      --text-primary: #09090b;
+      --text-secondary: #3f3f46;
+      --text-muted: #71717a;
+      --accent-primary: #059669;
+      --accent-secondary: #0284c7;
+      --accent-glow: rgba(5, 150, 105, 0.11);
+      --chip-bg: #f1f5f9;
+      --badge-bg: rgba(5, 150, 105, 0.1);
+      --badge-text: #047857;
+      --grid-line: rgba(15, 23, 42, 0.038);
+      --shadow-card: 0 14px 34px -14px rgba(15, 23, 42, 0.12);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    /* Top Scroll Progress Bar */
+    #scrollProgress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2.5px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+      transition: width 0.08s linear;
+    }
+
+    /* Architectural Grid & Ambient Mesh */
+    .ambient-grid {
+      background-size: 46px 46px;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      mask-image: radial-gradient(ellipse 88% 72% at 50% 12%, #000 50%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 88% 72% at 50% 12%, #000 50%, transparent 100%);
+    }
+
+    @keyframes ambientDrift {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(24px, -20px, 0) scale(1.07); }
+    }
+    .ambient-orb {
+      animation: ambientDrift 16s ease-in-out infinite;
+      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+    }
+
+    /* Staggered Hero Entrance */
+    @keyframes heroEnter {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .hero-reveal {
+      opacity: 0;
+      animation: heroEnter 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .d-1 { animation-delay: 0.05s; }
+    .d-2 { animation-delay: 0.14s; }
+    .d-3 { animation-delay: 0.23s; }
+    .d-4 { animation-delay: 0.32s; }
+
+    /* Viewport Scroll Reveal */
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .scroll-reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Interactive 3D Tilt & Cursor Spotlight Card */
+    .project-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.32s ease,
+                  background-color 0.35s ease,
+                  box-shadow 0.38s ease;
+    }
+    .project-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(
+        520px circle at var(--mx, 50%) var(--my, 50%),
+        var(--accent-glow),
+        transparent 62%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      z-index: 1;
+    }
+    .project-card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+    }
+    .project-card:hover::before {
+      opacity: 1;
+    }
+    .project-card .preview-frame svg {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .project-card:hover .preview-frame svg {
+      transform: scale(1.035);
+    }
+
+    /* Smooth Card Filter Stagger */
+    @keyframes filterFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .card-enter {
+      animation: filterFadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Surface Card (Non-Tilt) */
+    .surface-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: border-color 0.3s ease, background-color 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .surface-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    /* Modal Backdrop & Dialog Spring */
+    .modal-overlay {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-dialog {
+      opacity: 0;
+      transform: translateY(26px) scale(0.96);
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-overlay.open .modal-dialog {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.45); }
+  </style>
+</head>
+<body data-theme="dark" class="font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <div id="scrollProgress"></div>
+
+  <!-- Ambient Backdrop -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="ambient-grid absolute inset-0"></div>
+    <div class="ambient-orb absolute -top-36 left-1/4 w-[560px] h-[560px] rounded-full blur-3xl"></div>
+    <div class="ambient-orb absolute top-1/2 -right-28 w-[460px] h-[460px] rounded-full blur-3xl" style="animation-delay: -7s;"></div>
+  </div>
+
+  <!-- Floating Glassmorphic Navigation -->
+  <header class="sticky top-0 z-40 border-b backdrop-blur-xl transition-colors duration-300" style="background: var(--bg-card); border-color: var(--border-subtle);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3 group">
+        <span class="w-9 h-9 rounded-xl flex items-center justify-center font-mono font-bold text-xs border transition-transform duration-300 group-hover:scale-105"
+              style="background: var(--badge-bg); color: var(--badge-text); border-color: var(--border-strong);">
+          IR
+        </span>
+        <div class="leading-tight">
+          <span class="font-bold text-sm tracking-tight block">Induvardhan Reddy Panuganti</span>
+          <span class="font-mono text-[11px] block" style="color: var(--text-muted);">Cybersecurity &amp; AI/ML Engineer</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-xs font-semibold tracking-wide" style="color: var(--text-secondary);">
+        <a href="#projects" class="hover:opacity-100 opacity-80 transition-opacity">Projects</a>
+        <a href="#experience" class="hover:opacity-100 opacity-80 transition-opacity">Experience</a>
+        <a href="#skills" class="hover:opacity-100 opacity-80 transition-opacity">Skills</a>
+        <a href="#contact" class="hover:opacity-100 opacity-80 transition-opacity">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="themeToggleBtn" type="button"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-mono border transition-all duration-300 hover:scale-105"
+                style="background: var(--bg-input); border-color: var(--border-subtle); color: var(--text-primary);"
+                aria-label="Toggle Light or Dark Theme">
+          <span id="themeIcon">☀️</span>
+          <span id="themeLabel" class="hidden sm:inline">Light</span>
+        </button>
+
+        <a href="https://github.com/Induvardhan116" target="_blank" rel="noopener noreferrer"
+           class="p-2 rounded-xl border transition-transform duration-300 hover:scale-105"
+           style="background: var(--bg-input); border-color: var(--border-subtle); color: var(--text-primary);"
+           aria-label="GitHub">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        </a>
+
+        <a href="https://linkedin.com/in/induvardhan" target="_blank" rel="noopener noreferrer"
+           class="p-2 rounded-xl border transition-transform duration-300 hover:scale-105"
+           style="background: var(--bg-input); border-color: var(--border-subtle); color: var(--text-primary);"
+           aria-label="LinkedIn">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-24 space-y-20">
+
+    <!-- HERO SECTION -->
+    <section class="space-y-10">
+      <div class="max-w-4xl space-y-5">
+        <div class="hero-reveal d-1 inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono border"
+             style="background: var(--badge-bg); color: var(--badge-text); border-color: var(--border-strong);">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>B.Tech AI &amp; ML (SR University, 2027) • Hyderabad, India</span>
+        </div>
+
+        <h1 class="hero-reveal d-2 text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08]">
+          Induvardhan Reddy Panuganti
+          <span class="block mt-2 text-xl sm:text-3xl lg:text-4xl font-bold" style="color: var(--accent-primary);">
+            Cybersecurity &amp; AI/ML Engineer
+          </span>
+        </h1>
+
+        <p class="hero-reveal d-3 text-base sm:text-lg leading-relaxed max-w-3xl" style="color: var(--text-secondary);">
+          Google Cybersecurity Certified engineer building GPU-accelerated latent world models, eBPF kernel runtime defenses, and full-stack security platforms—verified across <strong style="color: var(--text-primary);">352+ automated tests</strong> and real hardware benchmarks.
+        </p>
+
+        <div class="hero-reveal d-4 flex flex-wrap items-center gap-3 pt-1">
+          <a href="#projects"
+             class="px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 hover:scale-[1.03] shadow-lg"
+             style="background: var(--accent-primary); color: #ffffff;">
+            Explore Projects
+          </a>
+          <a href="#contact"
+             class="px-5 py-2.5 rounded-xl text-sm font-semibold border transition-all duration-300 hover:scale-[1.03]"
+             style="background: var(--bg-card); border-color: var(--border-subtle); color: var(--text-primary);">
+            Get in Touch
+          </a>
+        </div>
+      </div>
+
+      <!-- KPI Highlight Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="surface-card rounded-2xl p-5 scroll-reveal">
+          <div class="font-mono text-xs uppercase tracking-wider mb-1" style="color: var(--text-muted);">Featured Projects</div>
+          <div class="text-3xl sm:text-4xl font-extrabold font-mono tracking-tight">
+            <span class="kpi-counter" data-target="8" data-decimals="0" data-suffix="">0</span>
+          </div>
+          <div class="text-xs mt-1" style="color: var(--text-secondary);">Cybersecurity, AI/ML &amp; GPU Systems</div>
+        </div>
+
+        <div class="surface-card rounded-2xl p-5 scroll-reveal" style="transition-delay: 70ms;">
+          <div class="font-mono text-xs uppercase tracking-wider mb-1" style="color: var(--text-muted);">Automated Tests</div>
+          <div class="text-3xl sm:text-4xl font-extrabold font-mono tracking-tight" style="color: var(--accent-primary);">
+            <span class="kpi-counter" data-target="352" data-decimals="0" data-suffix="+">0</span>
+          </div>
+          <div class="text-xs mt-1" style="color: var(--text-secondary);">API, UI, Chaos &amp; Exploit Replay</div>
+        </div>
+
+        <div class="surface-card rounded-2xl p-5 scroll-reveal" style="transition-delay: 140ms;">
+          <div class="font-mono text-xs uppercase tracking-wider mb-1" style="color: var(--text-muted);">Triton T4 Speedup</div>
+          <div class="text-3xl sm:text-4xl font-extrabold font-mono tracking-tight">
+            <span class="kpi-counter" data-target="8.07" data-decimals="2" data-suffix="x">0</span>
+          </div>
+          <div class="text-xs mt-1" style="color: var(--text-secondary);">0.897 ms / 256 MPC rollouts</div>
+        </div>
+
+        <div class="surface-card rounded-2xl p-5 scroll-reveal" style="transition-delay: 210ms;">
+          <div class="font-mono text-xs uppercase tracking-wider mb-1" style="color: var(--text-muted);">eBPF Self-Healing</div>
+          <div class="text-3xl sm:text-4xl font-extrabold font-mono tracking-tight" style="color: var(--accent-primary);">
+            <span class="kpi-counter" data-target="4.8" data-decimals="1" data-suffix="s">0</span>
+          </div>
+          <div class="text-xs mt-1" style="color: var(--text-secondary);">Kernel SIGKILL to GitOps PR</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="scroll-mt-24 space-y-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 scroll-reveal">
+        <div class="space-y-1.5">
+          <span class="font-mono text-xs uppercase tracking-wider" style="color: var(--accent-primary);">Selected Engineering Work</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Projects</h2>
+          <p class="text-sm sm:text-base max-w-2xl" style="color: var(--text-secondary);">
+            Interactive architecture previews, live deployments, and benchmarked systems across Cybersecurity, Runtime Defense, and GPU-Accelerated AI/ML.
+          </p>
+        </div>
+
+        <!-- Clean Search Input -->
+        <div class="relative w-full lg:w-80">
+          <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--text-muted);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="projectSearchInput" type="text"
+                 placeholder="Search projects or tech..."
+                 class="w-full pl-10 pr-16 py-2.5 rounded-xl text-sm border outline-none transition-all focus:ring-2"
+                 style="background: var(--bg-input); border-color: var(--border-subtle); color: var(--text-primary); --tw-ring-color: var(--accent-primary);" />
+          <button id="clearSearchBtn" type="button"
+                  class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-mono px-2 py-0.5 rounded border"
+                  style="background: var(--chip-bg); border-color: var(--border-subtle); color: var(--text-secondary);">
+            Clear
+          </button>
+        </div>
+      </div>
+
+      <!-- Clean Category Filter Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 scroll-reveal">
+        <div id="categoryFilterBar" class="flex flex-wrap gap-2">
+          <button type="button" data-cat="All" class="cat-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all duration-300">All Projects</button>
+          <button type="button" data-cat="Cybersecurity" class="cat-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all duration-300">Cybersecurity</button>
+          <button type="button" data-cat="AI & ML" class="cat-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all duration-300">AI &amp; ML</button>
+          <button type="button" data-cat="Systems & GPU" class="cat-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all duration-300">Systems &amp; GPU</button>
+          <button type="button" data-cat="Full-Stack" class="cat-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all duration-300">Full-Stack</button>
+        </div>
+        <span id="projectCountLabel" class="font-mono text-xs" style="color: var(--text-muted);">Showing 8 projects</span>
+      </div>
+
+      <!-- Project Cards Grid -->
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-7"></div>
+
+      <!-- Empty Search State -->
+      <div id="emptyProjectsState" class="hidden surface-card rounded-3xl p-12 text-center space-y-4">
+        <h3 class="text-lg font-bold">No matching projects found</h3>
+        <p class="text-sm max-w-md mx-auto" style="color: var(--text-secondary);">
+          Try clearing your search keyword or switching back to <strong>All Projects</strong>.
+        </p>
+        <button type="button" onclick="resetProjectFilters()"
+                class="px-4 py-2 rounded-xl text-xs font-semibold"
+                style="background: var(--accent-primary); color: #ffffff;">
+          Show All Projects
+        </button>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE & EDUCATION TIMELINE -->
+    <section id="experience" class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-6 scroll-reveal">
+      <div class="lg:col-span-7 surface-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-wider" style="color: var(--accent-primary);">Career &amp; Simulations</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Experience &amp; Virtual Internships</h2>
+        </div>
+
+        <div class="relative pl-6 border-l space-y-6" style="border-color: var(--border-strong);">
+          <div class="relative">
+            <span class="w-3 h-3 rounded-full absolute -left-[30.5px] top-1.5 ring-4" style="background: var(--accent-primary); --tw-ring-color: var(--bg-primary);"></span>
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="font-bold text-base">Cybersecurity Analyst Job Simulation</h3>
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded-md border" style="background: var(--badge-bg); color: var(--badge-text); border-color: var(--border-subtle);">Nov 2026</span>
+            </div>
+            <div class="text-xs font-medium mt-0.5" style="color: var(--text-muted);">Tata Group (Forage)</div>
+            <p class="text-sm mt-2 leading-relaxed" style="color: var(--text-secondary);">
+              Assessed enterprise IAM controls against security benchmarks and authored remediation recommendations to tighten access governance.
+            </p>
+          </div>
+
+          <div class="relative">
+            <span class="w-3 h-3 rounded-full absolute -left-[30.5px] top-1.5 ring-4" style="background: var(--accent-secondary); --tw-ring-color: var(--bg-primary);"></span>
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="font-bold text-base">AI/ML Virtual Intern</h3>
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded-md border" style="background: var(--badge-bg); color: var(--badge-text); border-color: var(--border-subtle);">Sep 2026 – Nov 2026</span>
+            </div>
+            <div class="text-xs font-medium mt-0.5" style="color: var(--text-muted);">AICTE</div>
+            <p class="text-sm mt-2 leading-relaxed" style="color: var(--text-secondary);">
+              Performed data cleaning, exploratory data analysis, and statistical modeling in Python across real-world datasets to train and evaluate predictive ML models.
+            </p>
+          </div>
+
+          <div class="relative">
+            <span class="w-3 h-3 rounded-full absolute -left-[30.5px] top-1.5 ring-4" style="background: var(--accent-primary); --tw-ring-color: var(--bg-primary);"></span>
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="font-bold text-base">Cybersecurity Virtual Intern</h3>
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded-md border" style="background: var(--badge-bg); color: var(--badge-text); border-color: var(--border-subtle);">Jun 2026 – Aug 2026</span>
+            </div>
+            <div class="text-xs font-medium mt-0.5" style="color: var(--text-muted);">Palo Alto Networks (AICTE &amp; EduSkills)</div>
+            <p class="text-sm mt-2 leading-relaxed" style="color: var(--text-secondary);">
+              Analyzed 4 attack vectors (malware, phishing, DDoS, SQL injection) over an 8-week cohort and mapped each to firewall and incident-response controls.
+            </p>
+          </div>
+
+          <div class="relative">
+            <span class="w-3 h-3 rounded-full absolute -left-[30.5px] top-1.5 ring-4" style="background: var(--accent-secondary); --tw-ring-color: var(--bg-primary);"></span>
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="font-bold text-base">Cloud Virtual Intern</h3>
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded-md border" style="background: var(--badge-bg); color: var(--badge-text); border-color: var(--border-subtle);">Jan 2026 – Mar 2026</span>
+            </div>
+            <div class="text-xs font-medium mt-0.5" style="color: var(--text-muted);">AWS Academy (AICTE &amp; EduSkills)</div>
+            <p class="text-sm mt-2 leading-relaxed" style="color: var(--text-secondary);">
+              Configured AWS compute, storage, and VPC networking over 10 weeks and applied IAM least-privilege policies to secure workloads and analytics pipelines.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Education & Certifications -->
+      <div class="lg:col-span-5 flex flex-col gap-6">
+        <div class="surface-card rounded-3xl p-6 sm:p-8 space-y-4">
+          <span class="font-mono text-xs uppercase tracking-wider" style="color: var(--accent-primary);">Academic Foundation</span>
+          <h2 class="text-2xl font-bold tracking-tight">Education</h2>
+          <div class="p-4 rounded-2xl border space-y-1.5" style="background: var(--bg-input); border-color: var(--border-subtle);">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-xs font-semibold" style="color: var(--accent-primary);">Graduating 2027</span>
+              <span class="font-mono text-xs" style="color: var(--text-muted);">Warangal, India</span>
+            </div>
+            <h3 class="font-bold text-base">B.Tech in Artificial Intelligence &amp; Machine Learning</h3>
+            <p class="text-sm" style="color: var(--text-secondary);">SR University, Warangal</p>
+          </div>
+        </div>
+
+        <div class="surface-card rounded-3xl p-6 sm:p-8 space-y-4 flex-1">
+          <span class="font-mono text-xs uppercase tracking-wider" style="color: var(--accent-primary);">Verified Credentials</span>
+          <h2 class="text-2xl font-bold tracking-tight">Certifications</h2>
+          <div class="space-y-3">
+            <div class="p-3.5 rounded-2xl border flex items-center justify-between gap-3" style="background: var(--bg-input); border-color: var(--border-subtle);">
+              <div>
+                <div class="font-semibold text-sm">Google Cybersecurity Professional Certificate</div>
+                <div class="text-xs" style="color: var(--text-muted);">SIEM, Threat Detection, Incident Response &amp; Linux</div>
+              </div>
+              <span class="font-mono text-[11px] px-2 py-1 rounded border" style="background: var(--badge-bg); color: var(--badge-text); border-color: var(--border-subtle);">Google</span>
+            </div>
+
+            <div class="p-3.5 rounded-2xl border flex items-center justify-between gap-3" style="background: var(--bg-input); border-color: var(--border-subtle);">
+              <div>
+                <div class="font-semibold text-sm">AWS Cloud Computing Fundamentals</div>
+                <div class="text-xs" style="color: var(--text-muted);">EC2, S3, VPC &amp; IAM Least-Privilege Architecture</div>
+              </div>
+              <span class="font-mono text-[11px] px-2 py-1 rounded border" style="background: var(--badge-bg); color: var(--badge-text); border-color: var(--border-subtle);">AWS</span>
+            </div>
+
+            <div class="p-3.5 rounded-2xl border flex items-center justify-between gap-3" style="background: var(--bg-input); border-color: var(--border-subtle);">
+              <div>
+                <div class="font-semibold text-sm">Oracle AI Foundations Associate</div>
+                <div class="text-xs" style="color: var(--text-muted);">Deep Learning, Generative AI &amp; OCI AI Services</div>
+              </div>
+              <span class="font-mono text-[11px] px-2 py-1 rounded border" style="background: var(--badge-bg); color: var(--badge-text); border-color: var(--border-subtle);">Oracle</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNICAL SKILLS SECTION -->
+    <section id="skills" class="scroll-mt-24 space-y-6 scroll-reveal">
+      <div class="space-y-1.5">
+        <span class="font-mono text-xs uppercase tracking-wider" style="color: var(--accent-primary);">Core Capabilities</span>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Technical Skills</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="surface-card rounded-2xl p-5 space-y-3">
+          <div class="font-mono text-xs font-bold uppercase tracking-wider" style="color: var(--accent-primary);">Cybersecurity &amp; Detection</div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono border" style="background: var(--chip-bg); border-color: var(--border-subtle);">OWASP API Top 10</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono border" style="background: var(--chip-bg); border-color: var(--border-subtle);">SAST / SCA</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono border" style="background: var(--chip-bg); border-color: var(--border-subtle);">MITRE ATT&amp;CK</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono border" style="background: var(--chip-bg); border-color: var(--border-subtle);">SIEM &amp; Triage</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono border" style="background: var(--chip-bg); border-color: var(--border-subtle);">CISA KEV / CVSS</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono border" style="background: var(--chip-bg); border-color: var(--border-subtle);">Wireshark</span>
+          </div>
+        </div>
+
+        <div class="surface-card rounded-2xl p-5 space-y-3">
+          <div class="font-mono text-xs font-bold uppercase tracking-wider" style="color: var(--accent-primary);">Runtime &amp; Cloud Security</div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono border" style="background: var(--chip-bg); border-color: var(--border-subtle);">eBPF (Tetragon)</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono border" style="background: var(--chip-bg); border-color: var(--border-subtle);">AWS (EC2, S3, VPC)</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono border" style="background: var(--chip-bg); border-color: var(--border-subtle);">IAM Least Privilege</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono border" style="background: var(--chip-bg); border-color: var(--border-subtle);">Docker</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono border" style="background: var(--chip-bg); border-color: var(--border-subtle);">GitOps Automation</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono border" style="background: var(--chip-bg); border-color: var(--border-subtle);">Linux</span>
+          </div>
+        </div>
+
+        <div class="surface-card rounded-2xl p-5 space-y-3">
+          <div class="font-mono text-xs font-bold uppercase tracking-wider" style="color: var(--accent-primary);">AI, ML &amp; Agentic Systems</div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono border" style="background: var(--chip-bg); border-color: var(--border-subtle);">World Models &amp; MPC</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono border" style="background: var(--chip-bg); border-color: var(--border-subtle);">Agentic Routing</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono border" style="background: var(--chip-bg); border-color: var(--border-subtle);">LLM Guardrails</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono border" style="background: var(--chip-bg); border-color: var(--border-subtle);">LangSmith</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono border" style="background: var(--chip-bg); border-color: var(--border-subtle);">Isolation Forest</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono border" style="background: var(--chip-bg); border-color: var(--border-subtle);">NetworkX Graph ML</span>
+          </div>
+        </div>
+
+        <div class="surface-card rounded-2xl p-5 space-y-3">
+          <div class="font-mono text-xs font-bold uppercase tracking-wider" style="color: var(--accent-primary);">Languages &amp; GPU Tooling</div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono border" style="background: var(--chip-bg); border-color: var(--border-subtle);">Python</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono border" style="background: var(--chip-bg); border-color: var(--border-subtle);">PyTorch</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono border" style="background: var(--chip-bg); border-color: var(--border-subtle);">OpenAI Triton</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono border" style="background: var(--chip-bg); border-color: var(--border-subtle);">FastAPI</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono border" style="background: var(--chip-bg); border-color: var(--border-subtle);">TypeScript / React</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono border" style="background: var(--chip-bg); border-color: var(--border-subtle);">SQL / PostgreSQL</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT FOOTER (NO MOBILE NUMBER) -->
+    <footer id="contact" class="scroll-mt-24 surface-card rounded-3xl p-6 sm:p-8 scroll-reveal">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-xl">
+          <span class="font-mono text-xs uppercase tracking-wider" style="color: var(--accent-primary);">Direct Contact</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Induvardhan Reddy Panuganti</h2>
+          <p class="text-sm" style="color: var(--text-secondary);">
+            Available immediately for Cybersecurity, AI/ML Engineering, and QA Automation roles or internships • Hyderabad, India.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" onclick="copyText('induvardhanpanuganti@gmail.com', 'Email copied to clipboard')"
+                  class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono border transition-all duration-300 hover:scale-[1.03]"
+                  style="background: var(--bg-input); border-color: var(--border-subtle); color: var(--text-primary);">
+            <svg class="w-4 h-4" style="color: var(--accent-primary);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>induvardhanpanuganti@gmail.com</span>
+          </button>
+
+          <a href="https://github.com/Induvardhan116" target="_blank" rel="noopener noreferrer"
+             class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all duration-300 hover:scale-[1.03]"
+             style="background: var(--badge-bg); color: var(--badge-text); border-color: var(--border-strong);">
+            GitHub ↗
+          </a>
+
+          <a href="https://linkedin.com/in/induvardhan" target="_blank" rel="noopener noreferrer"
+             class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-300 hover:scale-[1.03]"
+             style="background: var(--accent-primary); color: #ffffff;">
+            LinkedIn ↗
+          </a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- INTERACTIVE PROJECT PRESENTATION MODAL -->
+  <div id="presentationModal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl border p-6 sm:p-8 space-y-6"
+         style="background: var(--bg-secondary); border-color: var(--border-strong); color: var(--text-primary); box-shadow: 0 32px 80px -15px rgba(0,0,0,0.88);">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b" style="border-color: var(--border-subtle);">
+        <div class="space-y-1">
+          <div id="modalCategories" class="flex flex-wrap gap-1.5"></div>
+          <h3 id="modalTitle" class="text-2xl sm:text-3xl font-extrabold tracking-tight"></h3>
+          <p id="modalSubtitle" class="text-sm" style="color: var(--text-secondary);"></p>
+        </div>
+        <button id="closeModalBtn" type="button"
+                class="p-2 rounded-xl border transition-transform duration-200 hover:scale-105"
+                style="background: var(--bg-input); border-color: var(--border-subtle); color: var(--text-primary);"
+                aria-label="Close Presentation">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Visual Preview Banner inside Modal -->
+      <div id="modalVisualBanner" class="rounded-2xl overflow-hidden border" style="border-color: var(--border-subtle);"></div>
+
+      <!-- Key Metrics Row -->
+      <div id="modalMetricsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+
+      <!-- Detailed Engineering Description -->
+      <div class="p-5 rounded-2xl border space-y-3" style="background: var(--bg-input); border-color: var(--border-subtle);">
+        <h4 class="text-xs font-mono uppercase tracking-wider" style="color: var(--accent-primary);">System Architecture &amp; Implementation</h4>
+        <ul id="modalBulletsList" class="space-y-2.5 text-sm leading-relaxed" style="color: var(--text-secondary);"></ul>
+      </div>
+
+      <!-- Pipeline Stages & Benchmarks -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-7 p-5 rounded-2xl border space-y-3" style="background: var(--bg-input); border-color: var(--border-subtle);">
+          <h4 class="text-xs font-mono uppercase tracking-wider" style="color: var(--accent-primary);">Execution Pipeline</h4>
+          <div id="modalPipelineGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <div class="lg:col-span-5 p-5 rounded-2xl border space-y-3" style="background: var(--bg-input); border-color: var(--border-subtle);">
+          <h4 id="modalBenchmarkTitle" class="text-xs font-mono uppercase tracking-wider" style="color: var(--accent-primary);">Verification &amp; Benchmarks</h4>
+          <div id="modalBenchmarkBars" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="pt-4 border-t flex flex-wrap items-center justify-between gap-3" style="border-color: var(--border-subtle);">
+        <div id="modalStackTags" class="flex flex-wrap gap-1.5"></div>
+        <div id="modalExternalLinks" class="flex items-center gap-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastBanner" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="px-4 py-3 rounded-2xl border text-xs sm:text-sm font-mono shadow-2xl flex items-center gap-2.5"
+         style="background: var(--bg-secondary); border-color: var(--border-strong); color: var(--text-primary);">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toastMessage">Copied!</span>
+    </div>
+  </div>
+
+  <script>
+    // Bespoke 16:9 SVG Product Preview Illustrations for Each Project
+    const PROJECT_ARTWORKS = {
+      aetherworld: `
+        <svg viewBox="0 0 640 340" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="awBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#071318"/><stop offset="100%" stop-color="#0c1e26"/>
+            </linearGradient>
+            <linearGradient id="awWave" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#38bdf8"/>
+            </linearGradient>
+          </defs>
+          <rect width="640" height="340" fill="url(#awBg)"/>
+          <g stroke="#1e293b" stroke-width="1">
+            <line x1="0" y1="68" x2="640" y2="68"/><line x1="0" y1="136" x2="640" y2="136"/>
+            <line x1="0" y1="204" x2="640" y2="204"/><line x1="0" y1="272" x2="640" y2="272"/>
+          </g>
+          <rect x="28" y="26" width="275" height="288" rx="14" fill="#0b1922" stroke="#1e3a48"/>
+          <text x="46" y="54" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">TESLA T4 TRITON KERNEL</text>
+          <text x="46" y="74" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11">256 Parallel 12-Step MPC Rollouts</text>
+          <text x="46" y="114" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11">PyTorch Ref</text>
+          <rect x="46" y="122" width="232" height="16" rx="5" fill="#1e293b"/>
+          <rect x="46" y="122" width="232" height="16" rx="5" fill="#475569"/>
+          <text x="215" y="114" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">7.240 ms</text>
+          <text x="46" y="168" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">@triton.jit Fused</text>
+          <rect x="46" y="176" width="232" height="16" rx="5" fill="#1e293b"/>
+          <rect x="46" y="176" width="32" height="16" rx="5" fill="#10b981"/>
+          <text x="215" y="168" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">0.897 ms</text>
+          <rect x="46" y="218" width="236" height="76" rx="10" fill="#071118" stroke="#134e4a"/>
+          <text x="62" y="248" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="24" font-weight="800">8.07x FASTER</text>
+          <text x="62" y="272" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">772,402 trajectories / sec</text>
+
+          <rect x="322" y="26" width="290" height="288" rx="14" fill="#0b1922" stroke="#1e3a48"/>
+          <text x="342" y="54" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">LATENT TRAJECTORY PLANNER</text>
+          <text x="342" y="74" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11">5x Flash-Crowd Zero-Shot Control</text>
+          <path d="M342 230 C395 220, 420 115, 475 128 C525 140, 555 95, 592 88" fill="none" stroke="#475569" stroke-width="2.5" stroke-dasharray="5 5"/>
+          <path d="M342 235 C398 228, 430 182, 480 185 C530 188, 560 172, 592 168" fill="none" stroke="url(#awWave)" stroke-width="4"/>
+          <circle cx="480" cy="185" r="5" fill="#10b981"/>
+          <circle cx="592" cy="168" r="6" fill="#38bdf8"/>
+          <rect x="342" y="252" width="120" height="42" rx="8" fill="#071118" stroke="#1e293b"/>
+          <text x="354" y="270" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9">SLA VIOLATIONS</text>
+          <text x="354" y="286" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">3.7% vs 10%</text>
+          <rect x="472" y="252" width="120" height="42" rx="8" fill="#071118" stroke="#1e293b"/>
+          <text x="484" y="270" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9">NODE OUTAGE</text>
+          <text x="484" y="286" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">0.0% SLA LOSS</text>
+        </svg>`,
+      sentriq: `
+        <svg viewBox="0 0 640 340" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="340" fill="#090f1d"/>
+          <rect x="24" y="22" width="592" height="296" rx="16" fill="#0f172a" stroke="#1e293b"/>
+          <circle cx="46" cy="42" r="5" fill="#ef4444"/><circle cx="62" cy="42" r="5" fill="#f59e0b"/><circle cx="78" cy="42" r="5" fill="#10b981"/>
+          <text x="102" y="46" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">sentriq-rouge.vercel.app — Multi-Tenant Security Posture</text>
+          <line x1="24" y1="60" x2="616" y2="60" stroke="#1e293b"/>
+          <rect x="42" y="78" width="168" height="218" rx="12" fill="#090f1d" stroke="#1e3a3a"/>
+          <circle cx="126" cy="152" r="44" fill="none" stroke="#1e293b" stroke-width="9"/>
+          <circle cx="126" cy="152" r="44" fill="none" stroke="#10b981" stroke-width="9" stroke-dasharray="235 276" stroke-linecap="round" transform="rotate(-90 126 152)"/>
+          <text x="103" y="157" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="20" font-weight="800">92%</text>
+          <text x="78" y="218" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">POSTURE SCORE</text>
+          <text x="72" y="242" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">317 Automated Tests</text>
+          <text x="84" y="260" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="10">RBAC + Argon2id</text>
+
+          <g font-family="JetBrains Mono, monospace">
+            <rect x="226" y="78" width="180" height="102" rx="12" fill="#090f1d" stroke="#1e293b"/>
+            <text x="242" y="104" fill="#38bdf8" font-size="11" font-weight="700">01. WEB SCANNER</text>
+            <text x="242" y="126" fill="#cbd5e1" font-size="10">TLS/SSL • Headers • CORS</text>
+            <rect x="242" y="144" width="84" height="20" rx="5" fill="#064e3b"/><text x="253" y="158" fill="#34d399" font-size="10">VERIFIED</text>
+
+            <rect x="418" y="78" width="180" height="102" rx="12" fill="#090f1d" stroke="#1e293b"/>
+            <text x="434" y="104" fill="#34d399" font-size="11" font-weight="700">02. REPO SAST/SCA</text>
+            <text x="434" y="126" fill="#cbd5e1" font-size="10">Secrets &amp; Dependencies</text>
+            <rect x="434" y="144" width="94" height="20" rx="5" fill="#064e3b"/><text x="444" y="158" fill="#34d399" font-size="10">0 LEAKS</text>
+
+            <rect x="226" y="194" width="180" height="102" rx="12" fill="#090f1d" stroke="#1e293b"/>
+            <text x="242" y="220" fill="#a78bfa" font-size="11" font-weight="700">03. OPENAPI AUDIT</text>
+            <text x="242" y="242" fill="#cbd5e1" font-size="10">OWASP API Top 10</text>
+            <rect x="242" y="260" width="96" height="20" rx="5" fill="#1e1b4b"/><text x="252" y="274" fill="#c4b5fd" font-size="10">10/10 RULES</text>
+
+            <rect x="418" y="194" width="180" height="102" rx="12" fill="#090f1d" stroke="#1e293b"/>
+            <text x="434" y="220" fill="#f59e0b" font-size="11" font-weight="700">04. CLOUD IAM</text>
+            <text x="434" y="242" fill="#cbd5e1" font-size="10">JSON / CSV / PDF SIEM</text>
+            <rect x="434" y="260" width="94" height="20" rx="5" fill="#451a03"/><text x="444" y="274" fill="#fcd34d" font-size="10">3 EXPORTS</text>
+          </g>
+        </svg>`,
+      autoimmune: `
+        <svg viewBox="0 0 640 340" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="340" fill="#080d18"/>
+          <rect x="26" y="24" width="588" height="292" rx="16" fill="#0d1526" stroke="#1e293b"/>
+          <text x="46" y="54" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">AUTONOMOUS eBPF KERNEL DEFENSE &amp; SELF-HEALING LOOP</text>
+          <rect x="46" y="80" width="166" height="122" rx="12" fill="#080d18" stroke="#ef4444"/>
+          <text x="62" y="106" fill="#f87171" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">1. eBPF SIGKILL</text>
+          <text x="62" y="128" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="10">Cilium Tetragon</text>
+          <text x="62" y="146" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">sys_execve hook</text>
+          <text x="62" y="182" fill="#fca5a5" font-family="JetBrains Mono, monospace" font-size="10">CWE-78/89/22 BLOCK</text>
+
+          <path d="M216 141 L234 141" stroke="#10b981" stroke-width="2.5"/>
+          <rect x="237" y="80" width="166" height="122" rx="12" fill="#080d18" stroke="#38bdf8"/>
+          <text x="253" y="106" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">2. PROOF GATE</text>
+          <text x="253" y="128" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="10">LLM Patch Synth</text>
+          <text x="253" y="146" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">PoV Exploit Replay</text>
+          <text x="253" y="182" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="10">19 TESTS VERIFIED</text>
+
+          <path d="M407 141 L425 141" stroke="#10b981" stroke-width="2.5"/>
+          <rect x="428" y="80" width="166" height="122" rx="12" fill="#080d18" stroke="#10b981"/>
+          <text x="444" y="106" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">3. HOT-SWAP + PR</text>
+          <text x="444" y="128" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="10">Zero-Downtime</text>
+          <text x="444" y="146" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">Docker + GitOps PR</text>
+          <text x="444" y="182" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="10">UBUNTU 6.8 KERNEL</text>
+
+          <rect x="46" y="222" width="548" height="72" rx="12" fill="#061614" stroke="#065f46"/>
+          <text x="66" y="255" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="22" font-weight="800">4.8s END-TO-END CONTAINMENT TO PATCH</text>
+          <text x="66" y="277" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">Flight-Recorder HTTP Proxy • Automated Regression &amp; PoV Verification</text>
+        </svg>`,
+      threatlens: `
+        <svg viewBox="0 0 640 340" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="340" fill="#090e1a"/>
+          <rect x="26" y="24" width="588" height="292" rx="16" fill="#0f172a" stroke="#1e293b"/>
+          <text x="46" y="52" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">threat-lens-one-tau.vercel.app — CVE &amp; KEV TRIAGE</text>
+          <rect x="46" y="72" width="320" height="224" rx="12" fill="#090e1a" stroke="#1e293b"/>
+          <text x="64" y="98" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">CISA KEV EXPLOITABILITY QUEUE</text>
+          <rect x="64" y="114" width="284" height="44" rx="8" fill="#1e1b2e" stroke="#ef4444"/>
+          <text x="78" y="133" fill="#fca5a5" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">CVE-2024-3094 • CRITICAL 9.8</text>
+          <text x="78" y="149" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">CISA KEV: ACTIVE EXPLOIT</text>
+          <rect x="64" y="168" width="284" height="44" rx="8" fill="#1c1917" stroke="#f59e0b"/>
+          <text x="78" y="187" fill="#fcd34d" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">CVE-2024-21626 • HIGH 8.6</text>
+          <text x="78" y="203" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">Evidence Engine Linked</text>
+          <rect x="64" y="222" width="284" height="54" rx="8" fill="#06201b" stroke="#10b981"/>
+          <text x="78" y="244" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">100% CLIENT-SIDE LOG ANALYZER</text>
+          <text x="78" y="262" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">CSV • JSON • .LOG • .TXT (0 Exfiltration)</text>
+
+          <rect x="382" y="72" width="212" height="224" rx="12" fill="#090e1a" stroke="#1e293b"/>
+          <text x="400" y="98" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">CVE KNOWLEDGE GRAPH</text>
+          <line x1="488" y1="150" x2="432" y2="205" stroke="#38bdf8" stroke-width="2"/>
+          <line x1="488" y1="150" x2="544" y2="205" stroke="#10b981" stroke-width="2"/>
+          <line x1="432" y1="205" x2="544" y2="205" stroke="#64748b" stroke-width="1.5"/>
+          <circle cx="488" cy="150" r="20" fill="#0f172a" stroke="#ef4444" stroke-width="2.5"/>
+          <text x="475" y="154" fill="#fca5a5" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">CVE</text>
+          <circle cx="432" cy="205" r="18" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+          <text x="420" y="209" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="9">CWE</text>
+          <circle cx="544" cy="205" r="18" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
+          <text x="532" y="209" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="9">KEV</text>
+          <text x="400" y="264" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="10">AI Triage Briefs Ready</text>
+        </svg>`,
+      incidentgraph: `
+        <svg viewBox="0 0 640 340" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="340" fill="#080c17"/>
+          <rect x="26" y="24" width="588" height="292" rx="16" fill="#0f172a" stroke="#1e293b"/>
+          <text x="46" y="52" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">MITRE ATT&amp;CK LATERAL MOVEMENT GRAPH CORRELATION</text>
+          <rect x="46" y="72" width="340" height="224" rx="12" fill="#080c17" stroke="#1e293b"/>
+          <line x1="115" y1="140" x2="215" y2="120" stroke="#475569" stroke-width="2"/>
+          <line x1="115" y1="140" x2="180" y2="230" stroke="#475569" stroke-width="2"/>
+          <line x1="215" y1="120" x2="320" y2="185" stroke="#ef4444" stroke-width="3" stroke-dasharray="6 4"/>
+          <line x1="180" y1="230" x2="320" y2="185" stroke="#f59e0b" stroke-width="2.5"/>
+          <circle cx="115" cy="140" r="18" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+          <text x="97" y="144" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="9">USR-01</text>
+          <circle cx="215" cy="120" r="20" fill="#0f172a" stroke="#f59e0b" stroke-width="2.5"/>
+          <text x="197" y="124" fill="#fcd34d" font-family="JetBrains Mono, monospace" font-size="9">JUMP-2</text>
+          <circle cx="180" cy="230" r="18" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
+          <text x="163" y="234" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="9">APP-04</text>
+          <circle cx="320" cy="185" r="23" fill="#2a0e14" stroke="#ef4444" stroke-width="3"/>
+          <text x="299" y="189" fill="#fca5a5" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">DC-ROOT</text>
+          <text x="64" y="278" fill="#fca5a5" font-family="JetBrains Mono, monospace" font-size="10">ANOMALOUS PIVOT DETECTED (T1021)</text>
+
+          <rect x="402" y="72" width="192" height="224" rx="12" fill="#080c17" stroke="#1e293b"/>
+          <text x="418" y="98" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">BENCHMARKED MODELS</text>
+          <text x="418" y="126" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">1. Rule-Based</text>
+          <text x="418" y="148" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">2. Isolation Forest</text>
+          <text x="418" y="170" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">3. Graph-IF (Best PR-AUC)</text>
+          <rect x="418" y="196" width="160" height="82" rx="8" fill="#06201b" stroke="#065f46"/>
+          <text x="430" y="218" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">PROMPT SHIELD</text>
+          <text x="430" y="238" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="9">Citation-Verified LLM</text>
+          <text x="430" y="255" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9">Untrusted Logs Isolated</text>
+        </svg>`,
+      "advice-aggregator": `
+        <svg viewBox="0 0 640 340" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="340" fill="#090d1a"/>
+          <rect x="26" y="24" width="588" height="292" rx="16" fill="#0f172a" stroke="#1e293b"/>
+          <text x="46" y="52" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">MULTI-AGENT ORCHESTRATION &amp; SAFETY GUARDRAILS</text>
+          <rect x="48" y="132" width="144" height="76" rx="12" fill="#090d1a" stroke="#38bdf8" stroke-width="2"/>
+          <text x="72" y="165" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">INTENT ROUTER</text>
+          <text x="68" y="185" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">Domain Classifier</text>
+
+          <path d="M192 155 L252 98 M192 170 L252 170 M192 185 L252 242" stroke="#10b981" stroke-width="2"/>
+          <rect x="252" y="72" width="164" height="48" rx="10" fill="#090d1a" stroke="#10b981"/>
+          <text x="272" y="100" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">HEALTH SUB-AGENT</text>
+          <rect x="252" y="146" width="164" height="48" rx="10" fill="#090d1a" stroke="#10b981"/>
+          <text x="268" y="174" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">FINANCE SUB-AGENT</text>
+          <rect x="252" y="220" width="164" height="48" rx="10" fill="#090d1a" stroke="#10b981"/>
+          <text x="278" y="248" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">LEGAL SUB-AGENT</text>
+
+          <path d="M416 98 L452 155 M416 170 L452 170 M416 242 L452 185" stroke="#a78bfa" stroke-width="2"/>
+          <rect x="452" y="106" width="142" height="128" rx="12" fill="#13102b" stroke="#a78bfa" stroke-width="2"/>
+          <text x="470" y="138" fill="#d8b4fe" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">GUARDRAILS</text>
+          <text x="470" y="162" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="10">Policy Boundary</text>
+          <text x="470" y="182" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="10">LangSmith Eval</text>
+          <text x="470" y="210" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">VERIFIED OUTPUT</text>
+        </svg>`,
+      "hirematch-ai": `
+        <svg viewBox="0 0 640 340" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="340" fill="#090e1a"/>
+          <rect x="26" y="24" width="588" height="292" rx="16" fill="#0f172a" stroke="#1e293b"/>
+          <text x="46" y="52" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">HIREMATCH-AI — NLP SEMANTIC CANDIDATE &amp; GAP SCORING</text>
+          <rect x="46" y="76" width="180" height="218" rx="12" fill="#090e1a" stroke="#1e3a3a"/>
+          <circle cx="136" cy="154" r="46" fill="none" stroke="#1e293b" stroke-width="9"/>
+          <circle cx="136" cy="154" r="46" fill="none" stroke="#10b981" stroke-width="9" stroke-dasharray="254 289" stroke-linecap="round" transform="rotate(-90 136 154)"/>
+          <text x="112" y="160" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="22" font-weight="800">88%</text>
+          <text x="86" y="224" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">NLP FIT SCORE</text>
+          <text x="80" y="246" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">TF-IDF + Embeddings</text>
+
+          <rect x="244" y="76" width="350" height="218" rx="12" fill="#090e1a" stroke="#1e293b"/>
+          <text x="264" y="104" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">COMPETENCY &amp; SKILL GAP MATRIX</text>
+          <text x="264" y="136" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11">Python / FastAPI</text>
+          <rect x="264" y="144" width="308" height="12" rx="4" fill="#1e293b"/><rect x="264" y="144" width="292" height="12" rx="4" fill="#10b981"/>
+          <text x="264" y="182" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11">NLP &amp; Machine Learning</text>
+          <rect x="264" y="190" width="308" height="12" rx="4" fill="#1e293b"/><rect x="264" y="190" width="268" height="12" rx="4" fill="#38bdf8"/>
+          <text x="264" y="228" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11">Cloud Deployment Gap</text>
+          <rect x="264" y="236" width="308" height="12" rx="4" fill="#1e293b"/><rect x="264" y="236" width="145" height="12" rx="4" fill="#f59e0b"/>
+          <text x="264" y="274" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">Automated Recruiter Ranking &amp; Skill Extraction</text>
+        </svg>`,
+      "orbix-intelligence": `
+        <svg viewBox="0 0 640 340" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="orbFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#10b981" stop-opacity="0.35"/><stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <rect width="640" height="340" fill="#080d18"/>
+          <rect x="26" y="24" width="588" height="292" rx="16" fill="#0f172a" stroke="#1e293b"/>
+          <text x="46" y="52" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">ORBIX INTELLIGENCE — ETHEREUM ETL &amp; REGRESSION FORECAST</text>
+          <rect x="46" y="72" width="548" height="172" rx="12" fill="#080d18" stroke="#1e293b"/>
+          <path d="M64 210 L130 185 L195 196 L260 152 L325 162 L390 124 L455 132 L455 232 L64 232 Z" fill="url(#orbFill)"/>
+          <path d="M64 210 L130 185 L195 196 L260 152 L325 162 L390 124 L455 132" fill="none" stroke="#10b981" stroke-width="3.5"/>
+          <path d="M455 132 L515 106 L574 92" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-dasharray="6 4"/>
+          <circle cx="455" cy="132" r="5" fill="#10b981"/>
+          <circle cx="574" cy="92" r="6" fill="#38bdf8"/>
+          <text x="468" y="88" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">ML FORECAST BAND</text>
+          <rect x="46" y="256" width="174" height="42" rx="8" fill="#080d18" stroke="#1e293b"/>
+          <text x="60" y="281" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">LIVE MARKET ETL</text>
+          <rect x="233" y="256" width="174" height="42" rx="8" fill="#080d18" stroke="#1e293b"/>
+          <text x="246" y="281" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">REGRESSION MODEL</text>
+          <rect x="420" y="256" width="174" height="42" rx="8" fill="#080d18" stroke="#1e293b"/>
+          <text x="434" y="281" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">FULL-STACK CHARTS</text>
+        </svg>`
+    };
+
+    // Complete Project Dataset
+    const PROJECTS = [
+      {
+        id: "aetherworld",
+        title: "AetherWorld",
+        subtitle: "Latent Dynamics World Model & GPU-Accelerated MPC Toolkit",
+        categories: ["AI & ML", "Systems & GPU"],
+        badge: "8.07x T4 Triton Speedup",
+        description: "Domain-agnostic PyTorch latent world model and parallel Cross-Entropy Method (CEM) MPC planner powered by a fused @triton.jit GPU kernel for zero-shot chaos resilience.",
+        stack: ["Python", "PyTorch", "OpenAI Triton", "CUDA", "GitHub Actions"],
+        repoUrl: "https://github.com/Induvardhan116/AetherWorld",
+        liveUrl: null,
+        metrics: [
+          { label: "Triton Speedup", value: "8.07x", detail: "0.897 ms vs 7.240 ms (T4)" },
+          { label: "Peak Throughput", value: "772K/s", detail: "Trajectories/sec at batch 1024" },
+          { label: "5x Surge SLA", value: "3.7%", detail: "Violations vs 10.0% PPO" },
+          { label: "Test Suite", value: "16 Tests", detail: "Zero-Shot Chaos & CI" }
+        ],
+        bullets: [
+          "Built a domain-agnostic PyTorch latent dynamics encoder and residual LayerNorm transition model with pluggable adapters for cloud auto-scaling (CloudAutoscaleEnv) and custom CSV telemetry (CSVTrajectoryLoader).",
+          "Engineered a fused @triton.jit GPU rollout kernel tiled for Turing (sm_75) 64 KB shared-memory limits with automatic CPU/PyTorch fallback, achieving an 8.07x speedup on an NVIDIA Tesla T4.",
+          "Validated zero-shot resilience against ReactiveHPA and NominalPPO across unseen shocks, reducing 5x flash-crowd SLA violations from 7.0%–10.0% down to 3.7% and holding 0.0% SLA violations under 50% node outages."
+        ],
+        pipeline: [
+          { step: "01", title: "Pluggable Adapters", desc: "Normalizes cloud metrics & CSV state/action logs." },
+          { step: "02", title: "Latent World Model", desc: "Encodes state into compact latent space z_t." },
+          { step: "03", title: "Fused Triton Kernel", desc: "64 KB SRAM-tiled CUDA rollouts in 0.897 ms." },
+          { step: "04", title: "Parallel CEM MPC", desc: "Selects optimal bounded control actions under chaos." }
+        ],
+        benchmarks: [
+          { label: "PyTorch Reference (CUDA, Batch 256)", display: "7.240 ms", pct: 100, accent: false },
+          { label: "AetherWorld Fused Triton Kernel", display: "0.897 ms (8.07x)", pct: 12.4, accent: true },
+          { label: "5x Flash-Crowd SLA Violations (vs 10% PPO)", display: "3.7% Violations", pct: 37, accent: true }
+        ]
+      },
+      {
+        id: "sentriq",
+        title: "Sentriq",
+        subtitle: "Unified Security Assessment & Risk Management SaaS Platform",
+        categories: ["Cybersecurity", "Full-Stack"],
+        badge: "317 Automated Tests",
+        description: "Multi-tenant cybersecurity platform unifying external web posture, repository SAST/secrets/SCA scanning, OWASP API Top 10 auditing, and cloud IAM checks with SIEM exports.",
+        stack: ["React", "TypeScript", "FastAPI", "PostgreSQL"],
+        repoUrl: "https://github.com/Induvardhan116/Sentriq",
+        liveUrl: "https://sentriq-rouge.vercel.app",
+        metrics: [
+          { label: "Automated Tests", value: "317", detail: "220 backend + 97 frontend" },
+          { label: "Scanner Engines", value: "4 Modules", detail: "Web, Repo, OpenAPI & IAM" },
+          { label: "API Security", value: "Top 10", detail: "OWASP API risk coverage" },
+          { label: "SIEM Exports", value: "3 Formats", detail: "JSON, CSV & PDF reports" }
+        ],
+        bullets: [
+          "Architected a multi-tenant SaaS with 4 scanner modules: websites (TLS/SSL, security headers, CORS), repositories (SAST, secrets, dependencies), OpenAPI specs (10 OWASP API risk categories), and cloud IAM posture.",
+          "Built a risk engine featuring finding versioning, remediation tracking, posture scoring, scheduled scans, webhooks, and 3 SIEM-compatible exports (JSON, CSV, PDF).",
+          "Hardened authentication and tenant isolation with Argon2id, CSRF defenses, RBAC, SSRF prevention, and GitHub OAuth; validated by 317 automated tests (220 backend, 97 frontend)."
+        ],
+        pipeline: [
+          { step: "01", title: "Tenant Isolation & Auth", desc: "Argon2id, GitHub OAuth, RBAC, CSRF & SSRF guards." },
+          { step: "02", title: "4 Security Scanners", desc: "Web TLS/CORS, Repo SAST/SCA, OpenAPI & Cloud IAM." },
+          { step: "03", title: "Versioned Risk Engine", desc: "Deduplicates findings and scores posture over time." },
+          { step: "04", title: "Webhooks & SIEM Export", desc: "Outputs JSON, CSV & PDF compliance reports." }
+        ],
+        benchmarks: [
+          { label: "Backend API, Auth & Scanner Tests", display: "220 Tests", pct: 69.4, accent: true },
+          { label: "Frontend UI & Workflow Tests", display: "97 Tests", pct: 30.6, accent: true },
+          { label: "OWASP API Security Top 10 Rules", display: "10 / 10 Covered", pct: 100, accent: true }
+        ]
+      },
+      {
+        id: "autoimmune",
+        title: "AutoImmune",
+        subtitle: "Autonomous eBPF Runtime Defense & Self-Healing Engine",
+        categories: ["Cybersecurity", "Systems & GPU"],
+        badge: "4.8s Containment-to-Patch",
+        description: "Closed-loop Linux kernel runtime security system pairing Cilium Tetragon eBPF SIGKILL hooks with an LLM patch synthesizer, deterministic exploit-replay gate, and zero-downtime Docker hot-swapping.",
+        stack: ["Python", "Cilium Tetragon (eBPF)", "Docker", "Gemini API", "GitOps"],
+        repoUrl: "https://github.com/Induvardhan116/AutoImmune",
+        liveUrl: null,
+        metrics: [
+          { label: "Healing Speed", value: "4.8s", detail: "Kernel block to hot-swap" },
+          { label: "Verified CWEs", value: "3 Classes", detail: "CWE-78, CWE-89 & CWE-22" },
+          { label: "Proof Gate", value: "19 Tests", detail: "Exploit replay + regression" },
+          { label: "Kernel Hook", value: "eBPF", detail: "sys_execve SIGKILL policy" }
+        ],
+        bullets: [
+          "Engineered a closed-loop runtime defense system pairing Cilium Tetragon eBPF TracingPolicies (sys_execve & secret-file SIGKILL hooks) with a Flight-Recorder HTTP proxy to block zero-day exploits at kernel and edge layers.",
+          "Built an LLM-driven autonomous patch synthesizer and Deterministic Proof Gate across CWE-78, CWE-89, and CWE-22 enforcing build validation, Proof-of-Vulnerability exploit replay, and functional regression tests.",
+          "Achieved a 4.8s end-to-end containment-to-patch benchmark on Ubuntu 6.8 via zero-downtime Docker container hot-swapping and automated GitOps Pull Request creation; verified by 19 automated tests."
+        ],
+        pipeline: [
+          { step: "01", title: "eBPF Kernel Block", desc: "Tetragon SIGKILL stops malicious syscalls instantly." },
+          { step: "02", title: "LLM Patch Synthesis", desc: "Generates targeted code fix from Flight-Recorder trace." },
+          { step: "03", title: "Deterministic Proof Gate", desc: "Replays exploit PoV + runs functional regression tests." },
+          { step: "04", title: "Container Hot-Swap", desc: "Replaces running container and opens a GitOps PR." }
+        ],
+        benchmarks: [
+          { label: "eBPF Kernel Detection & Process SIGKILL", display: "< 0.05s", pct: 6, accent: true },
+          { label: "LLM Synthesis + Deterministic Proof Gate", display: "3.40s", pct: 71, accent: true },
+          { label: "Zero-Downtime Docker Hot-Swap & GitOps PR", display: "1.35s (4.8s Total)", pct: 28, accent: true }
+        ]
+      },
+      {
+        id: "threatlens",
+        title: "ThreatLens",
+        subtitle: "Vulnerability Prioritization & Client-Side Log Triage Platform",
+        categories: ["Cybersecurity", "Full-Stack"],
+        badge: "100% Zero-Exfiltration Logs",
+        description: "Full-stack vulnerability triage workbench combining CISA KEV exploitability ranking, a CVE knowledge graph, and a 100% browser-local log analyzer so sensitive telemetry never leaves the analyst's machine.",
+        stack: ["Python", "FastAPI", "React", "CISA KEV"],
+        repoUrl: "https://github.com/Induvardhan116",
+        liveUrl: "https://threat-lens-one-tau.vercel.app",
+        metrics: [
+          { label: "Log Privacy", value: "100% Local", detail: "Zero server log upload" },
+          { label: "Threat Intel", value: "CISA KEV", detail: "Active exploitability rank" },
+          { label: "CVE Graph", value: "Linked", detail: "CWE, CPE & exploit context" },
+          { label: "Formats", value: "4 Types", detail: "CSV, JSON, .log & .txt" }
+        ],
+        bullets: [
+          "Built a full-stack platform ranking CVEs by real-world exploitability and CISA KEV status so analysts remediate highest-risk vulnerabilities first.",
+          "Implemented a CVE knowledge graph, Evidence Engine, and AI Investigator that turns threat intelligence into structured analyst triage reports.",
+          "Shipped a 100% client-side log analyzer (CSV, JSON, .log, .txt) running entirely in the browser so zero sensitive log data leaves the user's machine."
+        ],
+        pipeline: [
+          { step: "01", title: "CISA KEV Correlation", desc: "Prioritizes CVEs with confirmed active exploitation." },
+          { step: "02", title: "CVE Knowledge Graph", desc: "Connects vulnerabilities, weaknesses & evidence." },
+          { step: "03", title: "In-Browser Log Parser", desc: "Analyzes CSV, JSON, .log & .txt 100% locally." },
+          { step: "04", title: "AI Investigator", desc: "Produces structured remediation triage briefs." }
+        ],
+        benchmarks: [
+          { label: "Client-Side Browser Log Privacy", display: "100% Zero Upload", pct: 100, accent: true },
+          { label: "Supported Telemetry Formats", display: "CSV, JSON, LOG, TXT", pct: 100, accent: true }
+        ]
+      },
+      {
+        id: "incidentgraph",
+        title: "IncidentGraph",
+        subtitle: "Lateral Movement Detection & Citation-Verified LLM Assistant",
+        categories: ["Cybersecurity", "AI & ML"],
+        badge: "MITRE ATT&CK Graph ML",
+        description: "Graph correlation engine over multi-source authentication logs that detects lateral movement pivot timing mapped to MITRE ATT&CK and explains alerts via a prompt-injection-resistant LLM layer.",
+        stack: ["Python", "NetworkX", "Scikit-learn", "FastAPI", "MITRE ATT&CK"],
+        repoUrl: "https://github.com/Induvardhan116",
+        liveUrl: null,
+        metrics: [
+          { label: "Models Tested", value: "3 Detectors", detail: "Rule, IF & Graph-IF" },
+          { label: "Split Method", value: "Temporal", detail: "Chronological PR-AUC eval" },
+          { label: "Mapping", value: "ATT&CK", detail: "Lateral movement tactics" },
+          { label: "LLM Security", value: "Isolated", detail: "Citation-verified prompts" }
+        ],
+        bullets: [
+          "Constructed a graph correlation engine over multi-source authentication logs using NetworkX to detect lateral movement and anomalous pivot timing mapped to MITRE ATT&CK.",
+          "Benchmarked 3 anomaly detection models (rule-based, Isolation Forest, graph-augmented Isolation Forest) using chronological splits, PR-AUC, and false-positive rate.",
+          "Designed a citation-verified LLM explanation layer isolating untrusted log payloads from system prompts to block indirect prompt injection."
+        ],
+        pipeline: [
+          { step: "01", title: "Auth Log Correlation", desc: "Unifies multi-source host and session events." },
+          { step: "02", title: "NetworkX Feature Graph", desc: "Extracts hop paths and anomalous pivot timing." },
+          { step: "03", title: "Graph Isolation Forest", desc: "Scores lateral movement paths via PR-AUC." },
+          { step: "04", title: "Sandboxed LLM Briefs", desc: "Isolates untrusted log text from system instructions." }
+        ],
+        benchmarks: [
+          { label: "Static Rule-Based Baseline", display: "Baseline FPR", pct: 48, accent: false },
+          { label: "Tabular Isolation Forest", display: "Improved Recall", pct: 74, accent: false },
+          { label: "Graph-Augmented Isolation Forest", display: "Highest PR-AUC", pct: 95, accent: true }
+        ]
+      },
+      {
+        id: "advice-aggregator",
+        title: "Multi-Domain Advice Aggregator",
+        subtitle: "Multi-Agent Routing System with Safety Guardrails & LangSmith",
+        categories: ["AI & ML"],
+        badge: "LangSmith Benchmarked",
+        description: "Multi-agent query classification and routing architecture spanning Health, Finance, and Law with layered compliance guardrails and LangSmith trace evaluation.",
+        stack: ["Python", "Agentic AI", "LangSmith", "LLM Guardrails"],
+        repoUrl: "https://github.com/Induvardhan116",
+        liveUrl: null,
+        metrics: [
+          { label: "Domain Agents", value: "3 Verticals", detail: "Health, Finance & Law" },
+          { label: "Guardrails", value: "Multi-Layer", detail: "Boundary & safety checks" },
+          { label: "Evaluation", value: "LangSmith", detail: "Routing precision traces" },
+          { label: "Validation", value: "Expert Review", detail: "Structured human benchmarks" }
+        ],
+        bullets: [
+          "Architected a multi-agent routing system classifying queries across 3 regulated domains (health, finance, law) and dispatching requests to specialized sub-agents.",
+          "Implemented multi-layer safety guardrails to enforce domain boundaries, prevent unsafe advice generation, and verify compliance across responses.",
+          "Evaluated cross-domain accuracy, routing precision, and safety adherence using LangSmith tracing benchmarks alongside structured human expert reviews."
+        ],
+        pipeline: [
+          { step: "01", title: "Domain Router", desc: "Classifies queries into Health, Finance, or Law." },
+          { step: "02", title: "Specialized Sub-Agents", desc: "Executes domain-constrained reasoning prompts." },
+          { step: "03", title: "Safety Guardrails", desc: "Blocks unsafe or out-of-scope advice outputs." },
+          { step: "04", title: "LangSmith Telemetry", desc: "Measures routing precision and compliance traces." }
+        ],
+        benchmarks: [
+          { label: "Domain Boundary Guardrail Coverage", display: "3 / 3 Regulated Domains", pct: 100, accent: true },
+          { label: "LangSmith Trace & Routing Instrumentation", display: "100% Traced", pct: 100, accent: true }
+        ]
+      },
+      {
+        id: "hirematch-ai",
+        title: "HireMatch-AI",
+        subtitle: "Intelligent NLP Resume Screening & Competency Gap Engine",
+        categories: ["AI & ML", "Full-Stack"],
+        badge: "NLP Fit & Gap Scoring",
+        description: "Automated candidate screening and ranking platform using NLP semantic similarity and skill-gap extraction to score resumes against structured job descriptions.",
+        stack: ["Python", "NLP", "Scikit-learn", "Machine Learning"],
+        repoUrl: "https://github.com/Induvardhan116/HireMatch-AI",
+        liveUrl: null,
+        metrics: [
+          { label: "Scoring Engine", value: "NLP Vector", detail: "Semantic resume-JD match" },
+          { label: "Skill Analytics", value: "Gap Matrix", detail: "Missing competency detection" },
+          { label: "Ranking", value: "Automated", detail: "Quantified fit scores" },
+          { label: "Output", value: "Structured", detail: "Recruiter-ready breakdowns" }
+        ],
+        bullets: [
+          "Developed an automated resume screening and candidate ranking engine matching applicant profiles against structured job descriptions using NLP similarity scoring.",
+          "Engineered skill extraction and gap analysis pipelines to quantify candidate fit scores and surface missing technical competencies for recruiters."
+        ],
+        pipeline: [
+          { step: "01", title: "Document Parsing", desc: "Extracts skills and experience from resumes & JDs." },
+          { step: "02", title: "NLP Similarity Engine", desc: "Computes semantic fit scores across profiles." },
+          { step: "03", title: "Skill Gap Analyzer", desc: "Highlights matched vs. missing competencies." },
+          { step: "04", title: "Ranked Shortlist", desc: "Orders candidates by quantified role alignment." }
+        ],
+        benchmarks: [
+          { label: "Automated Skill Extraction & Matching", display: "Enabled", pct: 100, accent: true },
+          { label: "Competency Gap Breakdown", display: "Enabled", pct: 100, accent: true }
+        ]
+      },
+      {
+        id: "orbix-intelligence",
+        title: "Orbix Intelligence",
+        subtitle: "Ethereum Market ETL & Predictive Forecasting Dashboard",
+        categories: ["AI & ML", "Full-Stack"],
+        badge: "Real-Time Market ETL",
+        description: "End-to-end cryptocurrency analytics and ML forecasting web application ingesting live Ethereum market feeds into supervised regression models and interactive portfolio charts.",
+        stack: ["Python", "Machine Learning", "JavaScript", "HTML", "CSS"],
+        repoUrl: "https://github.com/Induvardhan116",
+        liveUrl: null,
+        metrics: [
+          { label: "Data Pipeline", value: "Live ETL", detail: "Automated market ingestion" },
+          { label: "Forecasting", value: "Regression", detail: "Supervised trend models" },
+          { label: "Frontend", value: "Full-Stack", detail: "Interactive trend charts" },
+          { label: "Asset Focus", value: "Ethereum", detail: "Time-series price analytics" }
+        ],
+        bullets: [
+          "Built automated ETL pipelines to ingest, clean, and transform real-time cryptocurrency market data for supervised regression forecasting.",
+          "Trained predictive models to generate market trend insights and served interactive portfolio visualizations through a full-stack web dashboard."
+        ],
+        pipeline: [
+          { step: "01", title: "Market Feed Ingestion", desc: "Streams live Ethereum price and volume data." },
+          { step: "02", title: "ETL & Feature Cleaning", desc: "Transforms raw ticks into time-series features." },
+          { step: "03", title: "Regression Forecasting", desc: "Predicts short-horizon market trend signals." },
+          { step: "04", title: "Portfolio Dashboard", desc: "Renders interactive charts and analytics views." }
+        ],
+        benchmarks: [
+          { label: "Automated Time-Series ETL Pipeline", display: "Continuous", pct: 100, accent: true },
+          { label: "Interactive Web Dashboard", display: "Full-Stack", pct: 100, accent: true }
+        ]
+      }
+    ];
+
+    const state = {
+      search: "",
+      category: "All",
+      theme: "dark",
+      activeProjectId: null
+    };
+
+    const projectsGrid = document.getElementById("projectsGrid");
+    const emptyProjectsState = document.getElementById("emptyProjectsState");
+    const projectCountLabel = document.getElementById("projectCountLabel");
+    const searchInput = document.getElementById("projectSearchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+
+    function syncCategoryPills() {
+      document.querySelectorAll(".cat-pill").forEach(btn => {
+        const active = btn.dataset.cat === state.category;
+        btn.style.background = active ? "var(--accent-primary)" : "var(--bg-card)";
+        btn.style.color = active ? "#ffffff" : "var(--text-secondary)";
+        btn.style.borderColor = active ? "var(--accent-primary)" : "var(--border-subtle)";
+      });
+    }
+
+    function getFilteredProjects() {
+      const q = state.search.trim().toLowerCase();
+      return PROJECTS.filter(p => {
+        if (state.category !== "All" && !p.categories.includes(state.category)) {
+          return false;
+        }
+        if (q.length > 0) {
+          const hay = [
+            p.title,
+            p.subtitle,
+            p.description,
+            p.badge,
+            ...p.categories,
+            ...p.stack,
+            ...p.bullets
+          ].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderProjects() {
+      const list = getFilteredProjects();
+      projectCountLabel.textContent = `Showing ${list.length} of ${PROJECTS.length} projects`;
+
+      if (list.length === 0) {
+        projectsGrid.innerHTML = "";
+        emptyProjectsState.classList.remove("hidden");
+        return;
+      }
+
+      emptyProjectsState.classList.add("hidden");
+      projectsGrid.innerHTML = list.map((project, index) => `
+        <article class="project-card card-enter rounded-3xl overflow-hidden flex flex-col justify-between" style="animation-delay: ${index * 55}ms;">
+          <div>
+            <!-- 16:9 Custom Visual Product Mockup -->
+            <div class="preview-frame relative aspect-[16/8.6] overflow-hidden border-b cursor-pointer"
+                 style="border-color: var(--border-subtle);"
+                 onclick="openPresentation('${project.id}')">
+              ${PROJECT_ARTWORKS[project.id]}
+              <div class="absolute top-3 right-3 px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold backdrop-blur-md border"
+                   style="background: rgba(6, 9, 19, 0.78); color: #34d399; border-color: rgba(52, 211, 153, 0.35);">
+                ${project.badge}
+              </div>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-6 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap gap-1.5">
+                  ${project.categories.map(cat => `
+                    <span class="px-2.5 py-0.5 rounded-md text-[11px] font-mono border"
+                          style="background: var(--badge-bg); color: var(--badge-text); border-color: var(--border-subtle);">
+                      ${cat}
+                    </span>
+                  `).join("")}
+                </div>
+                <div class="flex items-center gap-1.5">
+                  ${project.liveUrl ? `<a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-0.5 rounded-md text-[11px] font-mono border transition-opacity hover:opacity-80" style="background: var(--badge-bg); color: var(--badge-text); border-color: var(--border-strong);">Live ↗</a>` : ""}
+                  ${project.repoUrl ? `<a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-0.5 rounded-md text-[11px] font-mono border transition-opacity hover:opacity-80" style="background: var(--bg-input); color: var(--text-secondary); border-color: var(--border-subtle);">GitHub ↗</a>` : ""}
+                </div>
+              </div>
+
+              <div>
+                <h3 class="text-xl font-bold tracking-tight">${project.title}</h3>
+                <p class="text-xs font-medium mt-0.5" style="color: var(--accent-primary);">${project.subtitle}</p>
+              </div>
+
+              <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+                ${project.description}
+              </p>
+            </div>
+          </div>
+
+          <!-- Card Footer -->
+          <div class="px-6 pb-6 pt-3 border-t flex flex-wrap items-center justify-between gap-3" style="border-color: var(--border-subtle);">
+            <div class="flex flex-wrap gap-1.5">
+              ${project.stack.map(t => `
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-mono border"
+                      style="background: var(--chip-bg); color: var(--text-secondary); border-color: var(--border-subtle);">
+                  ${t}
+                </span>
+              `).join("")}
+            </div>
+
+            <button type="button" onclick="openPresentation('${project.id}')"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-300 hover:scale-[1.03]"
+                    style="background: var(--accent-primary); color: #ffffff;">
+              <span>View Presentation</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </article>
+      `).join("");
+
+      attachInteractiveCardEffects();
+    }
+
+    // 3D Perspective Tilt + Radial Cursor Glow
+    function attachInteractiveCardEffects() {
+      document.querySelectorAll(".project-card").forEach(card => {
+        card.onmousemove = e => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty("--mx", `${x}px`);
+          card.style.setProperty("--my", `${y}px`);
+
+          const rotateY = ((x / rect.width) - 0.5) * 4.5;
+          const rotateX = ((y / rect.height) - 0.5) * -4.5;
+          card.style.transform = `perspective(1100px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px)`;
+        };
+
+        card.onmouseleave = () => {
+          card.style.transform = "perspective(1100px) rotateX(0deg) rotateY(0deg) translateY(0px)";
+        };
+      });
+    }
+
+    // Presentation Modal Controls
+    const presentationModal = document.getElementById("presentationModal");
+
+    function openPresentation(projectId) {
+      const project = PROJECTS.find(p => p.id === projectId);
+      if (!project) return;
+      state.activeProjectId = projectId;
+
+      document.getElementById("modalTitle").textContent = project.title;
+      document.getElementById("modalSubtitle").textContent = project.subtitle;
+
+      document.getElementById("modalCategories").innerHTML = project.categories.map(c => `
+        <span class="px-2.5 py-0.5 rounded-md text-[11px] font-mono border"
+              style="background: var(--badge-bg); color: var(--badge-text); border-color: var(--border-strong);">
+          ${c}
+        </span>
+      `).join("");
+
+      document.getElementById("modalVisualBanner").innerHTML = `
+        <div class="aspect-[16/7.5] w-full overflow-hidden">
+          ${PROJECT_ARTWORKS[project.id]}
+        </div>
+      `;
+
+      document.getElementById("modalMetricsGrid").innerHTML = project.metrics.map(m => `
+        <div class="p-3.5 rounded-2xl border" style="background: var(--bg-input); border-color: var(--border-subtle);">
+          <div class="font-mono text-lg sm:text-xl font-extrabold" style="color: var(--accent-primary);">${m.value}</div>
+          <div class="text-xs font-bold mt-0.5">${m.label}</div>
+          <div class="text-[11px] mt-0.5" style="color: var(--text-muted);">${m.detail}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("modalBulletsList").innerHTML = project.bullets.map(b => `
+        <li class="flex items-start gap-2.5">
+          <span class="mt-2 w-1.5 h-1.5 rounded-full shrink-0" style="background: var(--accent-primary);"></span>
+          <span>${b}</span>
+        </li>
+      `).join("");
+
+      document.getElementById("modalPipelineGrid").innerHTML = project.pipeline.map(node => `
+        <div class="p-3 rounded-xl border space-y-1" style="background: var(--bg-secondary); border-color: var(--border-subtle);">
+          <div class="flex items-center gap-1.5">
+            <span class="font-mono text-[11px] font-bold" style="color: var(--accent-primary);">${node.step}</span>
+            <span class="font-bold text-xs">${node.title}</span>
+          </div>
+          <p class="text-[11px] leading-relaxed" style="color: var(--text-secondary);">${node.desc}</p>
+        </div>
+      `).join("");
+
+      document.getElementById("modalBenchmarkBars").innerHTML = project.benchmarks.map(bar => `
+        <div class="space-y-1">
+          <div class="flex items-center justify-between text-xs font-mono gap-2">
+            <span class="truncate" style="color: var(--text-secondary);">${bar.label}</span>
+            <span class="font-bold shrink-0" style="color: ${bar.accent ? 'var(--accent-primary)' : 'var(--text-primary)'};">${bar.display}</span>
+          </div>
+          <div class="h-2.5 rounded-full overflow-hidden" style="background: var(--bg-secondary);">
+            <div class="h-full rounded-full transition-all duration-700" style="width: ${bar.pct}%; background: ${bar.accent ? 'var(--accent-primary)' : 'var(--text-muted)'};"></div>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("modalStackTags").innerHTML = project.stack.map(t => `
+        <span class="px-2.5 py-1 rounded-lg text-xs font-mono border"
+              style="background: var(--chip-bg); color: var(--text-secondary); border-color: var(--border-subtle);">
+          ${t}
+        </span>
+      `).join("");
+
+      document.getElementById("modalExternalLinks").innerHTML = `
+        ${project.liveUrl ? `<a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl text-xs font-semibold" style="background: var(--accent-primary); color: #ffffff;">Open Live App ↗</a>` : ""}
+        ${project.repoUrl ? `<a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl text-xs font-semibold border" style="background: var(--bg-input); border-color: var(--border-subtle); color: var(--text-primary);">View GitHub Repo ↗</a>` : ""}
+      `;
+
+      presentationModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closePresentation() {
+      presentationModal.classList.remove("open");
+      document.body.style.overflow = "";
+      state.activeProjectId = null;
+    }
+
+    function resetProjectFilters() {
+      state.search = "";
+      state.category = "All";
+      searchInput.value = "";
+      clearSearchBtn.classList.add("hidden");
+      syncCategoryPills();
+      renderProjects();
+    }
+
+    // Clipboard Copy Toast
+    let toastTimer = null;
+    function copyText(text, message) {
+      const el = document.createElement("textarea");
+      el.value = text;
+      el.style.position = "fixed";
+      el.style.opacity = "0";
+      document.body.appendChild(el);
+      el.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(el);
+
+      const toast = document.getElementById("toastBanner");
+      document.getElementById("toastMessage").textContent = message;
+      toast.classList.remove("opacity-0", "translate-y-3");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-3");
+      }, 2400);
+    }
+
+    // Event Listeners
+    searchInput.addEventListener("input", e => {
+      state.search = e.target.value;
+      clearSearchBtn.classList.toggle("hidden", state.search.length === 0);
+      renderProjects();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      state.search = "";
+      searchInput.value = "";
+      clearSearchBtn.classList.add("hidden");
+      searchInput.focus();
+      renderProjects();
+    });
+
+    document.querySelectorAll(".cat-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.category = btn.dataset.cat;
+        syncCategoryPills();
+        renderProjects();
+      });
+    });
+
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      document.body.setAttribute("data-theme", state.theme);
+      document.getElementById("themeIcon").textContent = state.theme === "dark" ? "☀️" : "🌙";
+      document.getElementById("themeLabel").textContent = state.theme === "dark" ? "Light" : "Dark";
+      syncCategoryPills();
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", closePresentation);
+    presentationModal.addEventListener("click", e => {
+      if (e.target === presentationModal) closePresentation();
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && state.activeProjectId) {
+        closePresentation();
+      }
+    });
+
+    // Scroll Progress & Reveal Observers
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById("scrollProgress").style.width = `${pct}%`;
+    }, { passive: true });
+
+    function initObservers() {
+      const revealObs = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll(".scroll-reveal").forEach(el => revealObs.observe(el));
+
+      const counterObs = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          const target = parseFloat(el.dataset.target);
+          const decimals = parseInt(el.dataset.decimals || "0", 10);
+          const suffix = el.dataset.suffix || "";
+          const start = performance.now();
+          const duration = 1100;
+
+          function step(now) {
+            const p = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = (target * eased).toFixed(decimals) + suffix;
+            if (p < 1) requestAnimationFrame(step);
+            else el.textContent = target.toFixed(decimals) + suffix;
+          }
+          requestAnimationFrame(step);
+          counterObs.unobserve(el);
+        });
+      }, { threshold: 0.3 });
+
+      document.querySelectorAll(".kpi-counter").forEach(el => counterObs.observe(el));
+    }
+
+    syncCategoryPills();
+    renderProjects();
+    initObservers();
+  </script>
+</body>
+</html>
